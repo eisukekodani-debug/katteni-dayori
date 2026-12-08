@@ -43,22 +43,21 @@ const MEDIA = ['NHK', '読売新聞', '毎日新聞', '山陰中央新報', '日
     </section>
 
     <section class="hero hokoku">
-      <p class="hk-tag">ご報告<span class="hk-d">11月18日・19日</span></p>
-      <h2 class="hk-h"><span class="nw">980人の署名を、</span><span class="nw">選挙管理委員会に</span><span class="nw">提出しました</span></h2>
-      <div class="hk-nums" aria-label="必要な数248人に対して、980人の署名が集まりました">
-        <p class="row"><span><span class="cap">必要な数</span><span class="n s">248<small>人</small></span></span><span class="arrow" aria-hidden="true">→</span><span><span class="cap">集まった署名</span><span class="n">980<small>人</small></span></span></p>
-        <p class="bai">必要な数の、約4倍</p>
+      <p class="hk-tag">ご報告<span class="hk-d">選挙管理委員会の審査の結果</span></p>
+      <h2 class="hk-h"><span class="nw">有効な署名は、</span><span class="nw">935人でした</span></h2>
+      <div class="hk-nums" aria-label="必要な数248人に対して、有効な署名は935人でした">
+        <p class="row"><span><span class="cap">必要な数</span><span class="n s">248<small>人</small></span></span><span class="arrow" aria-hidden="true">→</span><span><span class="cap">有効な署名</span><span class="n">935<small>人</small></span></span></p>
+        <p class="bai">必要な数の、約3.8倍</p>
       </div>
-      <p>大山町議会の議員定数を<b>16人から14人</b>にする条例改正を求めて、10月17日から1か月間、署名を集めました。</p>
+      <p>大山町議会の議員定数を<b>16人から14人</b>にする条例改正を求めて、10月17日から1か月間、署名を集めました。11月18日・19日に<b>990人分</b>を選挙管理委員会に提出し、審査の結果、そのうち<b>935人分</b>が有効と認められました。</p>
       <p>署名してくださった皆さん、まわりに声をかけてくださった協力者の皆さん、本当にありがとうございました。</p>
-      <p class="note">有効な署名の数は、これから選挙管理委員会の審査で決まります。</p>
       <p class="herobtns"><a class="pbtn" href="#nagare">これからの流れ</a><a class="sbtn" href="#riyu">なぜ14人？</a></p>
     </section>
 
     <section class="hodo" aria-labelledby="hodo-h">
       <h2 class="hodo-h" id="hodo-h">署名の提出が、テレビと新聞で報じられました</h2>
       <p class="hodo-media">{MEDIA.map((m) => <span>{m}</span>)}</p>
-      <p class="hodo-teisei"><b>報道では「950」となっています。</b>これは代表者の{SITE.operator}の数え間違いで、署名簿1冊分を数え漏らしたまま、950とお伝えしてしまいました。翌日、役場で確認していただき、正しくは980人でした。混乱させてしまい、申し訳ありません。</p>
+      <p class="hodo-teisei"><b>報道では「950」となっています。</b>これは代表者の{SITE.operator}の集計の誤りです。選挙管理委員会の審査の結果、提出した署名は990人分、そのうち有効な署名は935人分でした。このサイトでも一時「980人」とお伝えしていました。混乱させてしまい、申し訳ありません。</p>
       <details class="hodo-more">
         <summary>報道の見出しと日付</summary>
         {HODO.map((g) => (
@@ -79,9 +78,9 @@ const MEDIA = ['NHK', '読売新聞', '毎日新聞', '山陰中央新報', '日
     <h2 class="sec" id="nagare">これからの流れ</h2>
     <ol class="nagare">
       <li class="done"><span class="who">代表者</span><b>町に申請し、町が告示する</b><span class="when">10月13日・16日</span></li>
-      <li class="done"><span class="who">町民</span><b>署名を集める</b><span class="when"><span class="nw">10月17日（土）</span>〜<span class="nw">11月16日（月）</span>。980人分が集まりました</span></li>
+      <li class="done"><span class="who">町民</span><b>署名を集める</b><span class="when"><span class="nw">10月17日（土）</span>〜<span class="nw">11月16日（月）</span>。990人分が集まりました</span></li>
       <li class="done"><span class="who">代表者</span><b>署名簿を提出する</b><span class="when">11月18日（水）・19日（木）、選挙管理委員会へ</span></li>
-      <li class="done"><span class="who">選挙管理委員会</span><b>署名の審査と縦覧</b><span class="when">終わりました</span></li>
+      <li class="done"><span class="who">選挙管理委員会</span><b>署名の審査と縦覧</b><span class="when">有効な署名は935人でした</span></li>
       <li class="done"><span class="who">代表者</span><b>町長に正式に請求する</b><span class="when">終わりました</span></li>
       <li class="now"><b class="nowtag">いま、ここ</b><span class="who">議会</span><b>全員協議会で話し合う</b><span class="when"><span class="nw">12月10日（木）</span><span class="nw">14時ごろから</span></span><span class="hl">議員同士が、この条例案について意見を出し合います。公開の会議で、どなたでも傍聴できます。</span></li>
       <li class="gikai"><span class="who">議会</span><b>本会議で採決する</b><span class="when"><span class="nw">12月17日（木）</span>。代表者が議会で説明し、議員の討論のあと、議会が賛否を決めます</span></li>
