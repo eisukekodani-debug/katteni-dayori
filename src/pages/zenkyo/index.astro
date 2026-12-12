@@ -1,0 +1,232 @@
+---
+import { u } from '../../lib/url';
+import Base from '../../layouts/Base.astro';
+import { SITE } from '../../config/site';
+
+// 言い分チェック。src は発言の出どころ（録音の時刻は会の開始からの経過時間）
+// who2 が「編集部の見方」「議会での決定」のものは、議員の発言ではない
+const CHECKS = [
+  {
+    who: '加藤議員',
+    claim: ['今日ここで議論しても（調査がないので）意見は変わらない。', '根拠のない感情論でしかないから'],
+    head: 'でも、議会の仕事って？',
+    who2: '編集部の見方',
+    q: '答えのない問いに、少数意見もふまえて落としどころを探す。それが議会の仕事のはずです。',
+    verdict: 'それでは何も決まらない',
+    why: '明確な根拠がないと何も決められないなら、コンピューターでいい。',
+    src: '加藤議員の発言：開始から19分ごろ',
+  },
+  {
+    who: '加藤議員',
+    claim: ['チェック機能には、ある程度の人数が必要', '米子市は議員が多くても見逃したけど'],
+    who2: '池田議員',
+    q: '「人数がいたのに見逃した、と疑問に思うなら、問題は人数ではなく議員の姿勢」',
+    verdict: '自分の例で自分を否定',
+    why: '本人が挙げた米子市の例は、議員が多くても問題を防げなかった話。人数では防げない証拠です。',
+    src: '加藤議員の発言：開始から29分ごろ／池田議員の発言：47分ごろ',
+  },
+  {
+    who: '加藤議員',
+    claim: ['まず特別委員会で、調査してから決めるべき'],
+    head: 'でも、もう決まっていること',
+    who2: '議会での決定（会の冒頭で進行役が説明）',
+    q: '特別委員会はつくらず、12月定例会中に結論を出すと、議員の多数の意見で決まっています。',
+    verdict: '先送り',
+    why: '本人も、どんな調査なら答えが出るのかと聞かれて「調査をしても、答えが明確になるかどうか私には分かりません」と話しています。',
+    src: '進行役の説明：開始から19分ごろ／加藤議員の発言：31分ごろ',
+  },
+  {
+    who: '加藤議員',
+    claim: ['議会費は、町全体の予算削減とリンクさせなくていい'],
+    who2: '小林議員',
+    q: '「町の予算も削られる中、報酬が上がって議会費は増える。定数と切り離しては考えられない」',
+    verdict: '議会の予算だけ特別扱い？',
+    why: '町は今年10%、来年8%の予算カットを始めています。議会も10%のカットに応じています。',
+    src: '小林議員の発言：開始から25〜28分ごろ／加藤議員の発言：28分ごろ',
+  },
+  {
+    who: '加藤議員',
+    claim: ['居眠りする議員も、有権者が選んだ人。', '定数が多ければ、居眠り議員の割合は薄まる'],
+    who2: '西本議員',
+    q: '「議員の人数が減れば、居眠り議員が住民の目に止まりやすくなる」',
+    verdict: '人数で薄める発想？',
+    why: '議員の数を減らして、働かない議員は選ばれにくくするべきです。',
+    src: '加藤議員の発言：開始から1時間30分ごろ／西本議員の発言：1時間31分ごろ',
+  },
+  {
+    who: '加藤議員',
+    claim: ['選挙があった方がいいとは思うが、無投票の何がいけないのか疑問'],
+    who2: '加藤議員 本人',
+    q: '「定数が16人になったとき、自分は無投票を防ぐために出馬した」',
+    verdict: '自分の話と矛盾',
+    why: '選挙があることの大切さは、本人がいちばん知っているはずです。',
+    src: '加藤議員の発言：開始から1時間37分ごろ（出馬の話は代表者のメモから）',
+  },
+  {
+    who: '大原議員',
+    claim: ['今減らすと、若い人が出にくくなる'],
+    who2: '小林議員（1期目）が、自分のことを振り返って',
+    q: '「自分が出たときは16人。14人なら出なかったかというと、それは別の話。14人でも頑張って出たと思う」',
+    verdict: '当の新人が否定',
+    why: '若手の本人が、立候補を決めたことと定数は関係なかったと話しています。',
+    src: '大原議員の発言：開始から50分ごろ／小林議員の発言：1時間46分ごろ',
+  },
+  {
+    who: '大森議員',
+    claim: ['議員が多くても、それは民主主義に必要なコスト'],
+    who2: '小林議員',
+    q: '「議員は多いほどいいのは当たり前。それでも過去に減らしてきたのは、町の財政のため。今回も同じではないか」',
+    verdict: '払うのは町民',
+    why: '議員報酬が月3万円上がる見込みもあり、議会費は約5,600万円（平成26年度）から約7,150万円（来年度）に増える見込みです。',
+    src: '大森議員の発言：開始から55分ごろ／小林議員の発言：25〜28分ごろ',
+  },
+  {
+    who: '大森議員',
+    claim: ['議員は多いほど、多様な民意を反映できる'],
+    who2: '近藤大介議員（合併のときから議員）',
+    q: '「21人→19人→16人と減っても、民意がおろそかになったとは思わない」',
+    verdict: '経験者が否定',
+    why: '定数を減らしてきた時代を、議員として見てきた人の実感です。',
+    src: '大森議員の発言：開始から53分ごろ／近藤大介議員の発言：1時間4分ごろ',
+  },
+  {
+    who: '大森議員',
+    claim: ['人数の多さではなく、議員の活動しだい'],
+    who2: '近藤隆博議員',
+    q: '「人数が少なくなっても、人材がそろっていればできる」',
+    verdict: '自分の理屈と矛盾',
+    why: '「活動しだい」なら、16人にこだわる理由はありません。',
+    src: '大森議員の発言：開始から1時間ごろ／近藤隆博議員の発言：11分ごろ',
+  },
+];
+const nums = ['①', '②', '③', '④', '⑤', '⑥', '⑦', '⑧', '⑨', '⑩'];
+---
+<Base
+  title="「議員を減らすと困る」って本当？"
+  ogImage="/ogp-zenkyo.png"
+  article={{ published: '2026-12-12T12:00:00+09:00' }}
+  description="12月10日の大山町議会 全員協議会で、議員定数を減らさない側の議員が話した言い分を、ほかの議員の発言と並べて確かめました。編集部からの反論も添えています。"
+>
+  <article class="wrap">
+    <div class="futasuji"></div>
+    <h1 class="title">「議員を減らすと困る」って本当？</h1>
+    <p class="deck">12月10日の全員協議会。減らさない側の言い分に、ほかの議員の発言と編集部が反論します</p>
+    <p class="byline">
+      <span>文・{SITE.operator}（直接請求の代表者）｜公開 12月12日（土）</span>
+    </p>
+
+    <section class="card" aria-label="1分でわかる">
+      <div class="futasuji"></div>
+      <span class="fuda">1分でわかる</span>
+      <p class="state"><b>条例案は、12月17日（木）の本会議で採決される予定です</b></p>
+      <ul class="sum">
+        <li><span>何があった</span>議員定数を16人から14人にする条例案について、12月10日に議員同士が意見を出し合う「全員協議会」が開かれました。2時間近く話し合い、結論は出さずに終わりました</li>
+        <li><span>立場</span>減らしていい3人、減らさない4人、明言しなかった5人に分かれました</li>
+        <li><span>確かめると</span>減らさない理由を裏付ける数字は出てきませんでした。むしろ、減らしても大丈夫だという材料が、議員自身の口から出ています</li>
+      </ul>
+    </section>
+
+    <h2 class="sec">議員の立場</h2>
+    <table class="data">
+      <tbody>
+        <tr><th>減らしていい（賛成）</th><td>西本議員、島田議員、杉谷議員</td></tr>
+        <tr><th>減らさない（反対）</th><td>加藤議員、大原議員、米本議員、大森議員</td></tr>
+        <tr><th>明言せず（まだわからない）</th><td>小林議員、近藤隆博議員、池田議員、京力議員、野口議員</td></tr>
+        <tr><th>進行役</th><td>吉原議長、近藤大介議員</td></tr>
+      </tbody>
+    </table>
+    <p class="note">当日の発言と代表者のメモをもとに、編集部が分けました。正式な賛否は、12月17日の本会議の採決で決まります。</p>
+
+    <h2 class="sec">言い分チェック</h2>
+    <p>減らさない側の議員の言い分を10個取り上げ、同じ日にほかの議員が話したことと並べました。「ズバリ」は、並べた発言をもとにした編集部の意見です。</p>
+    <p class="ck-stance">この記事は、発言の内容への反論です。発言に疑問を持ったところには遠慮なく切り込んでいますが、議員個人の人間性を攻撃したり、誹謗中傷したりする意図はありません。</p>
+
+    {CHECKS.map((c, i) => (
+      <section class="ck">
+        <p class="ck-no">言い分チェック {nums[i]}</p>
+        <div class="ck-claim">
+          <p class="ck-who">{c.who}の言い分</p>
+          {c.claim.map((t) => <p class="ck-q">「{t}」</p>)}
+        </div>
+        <p class="ck-head">↓ {c.head ?? 'でも、同じ日にこんな発言が'}</p>
+        <div class="ck-reply">
+          <p class="ck-who2">{c.who2}</p>
+          <p class="ck-a">{c.q}</p>
+        </div>
+        <p class="ck-verdict"><span class="ck-z">ズバリ</span><b>{c.verdict}</b></p>
+        <p class="ck-why">{c.why}</p>
+        <p class="ck-src">{c.src}</p>
+      </section>
+    ))}
+
+    <h2 class="sec">ほかにも、こんな発言が</h2>
+    <ul class="kotoba-list">
+      <li><b>近藤隆博議員</b>「AIも進んできている。チェック機能だけで言うなら、正直、さらに多くの人数はなくてもいいのかな」<span class="ck-src">開始から46分ごろ</span></li>
+      <li><b>西本議員</b>昨日と今日は欠席などで、半日ほど議員が3人少ない状態で議会を運営したが、何か影響が出たとは思えない。「4とか5を急に減らすのは慎重に考えないといけないが、1とか2はもう許容なのかな」<span class="ck-src">開始から1時間32分ごろ</span></li>
+      <li><b>島田議員</b>人口や面積、財政規模が近い町に、定数14人の例がある<span class="ck-src">開始から23分ごろ</span></li>
+      <li><b>小林議員</b>「みなさん最初に議会に出たときは、たぶん志が強かったと思う」<span class="ck-src">開始から1時間46分ごろ</span></li>
+    </ul>
+
+    <h2 class="sec">お金の数字</h2>
+    <table class="data">
+      <tbody>
+        <tr><th>議会の費用</th><td>平成26年度 約5,600万円 → 来年度（令和9年度） 約7,150万円の見込み（西本議員）</td></tr>
+        <tr><th>議員報酬</th><td>一般の議員は月3万円、議長は月3万6千円の引き上げが見込まれている。報酬は合わせて年約700万円増える（会議での説明）</td></tr>
+        <tr><th>町の予算</th><td>今年10%、来年8%のカットが始まっている。議会も10%のカットに応じている（西本議員）</td></tr>
+      </tbody>
+    </table>
+
+    <h2 class="sec">定数のこれまで</h2>
+    <figure class="chart">
+      <figcaption class="chart-title">合併から、21人→19人→16人と減らしてきた</figcaption>
+      <div class="timeline4">
+        <div><p class="y">2005年<br />合併</p><p class="n">21<small>人</small></p></div>
+        <div><p class="y">2009年<br />町議選から</p><p class="n">19<small>人</small></p></div>
+        <div><p class="y">2013年<br />町議選から</p><p class="n">16<small>人</small></p></div>
+        <div><p class="y">2026年<br />いまも</p><p class="n">16<small>人</small></p></div>
+      </div>
+      <p class="chart-note">出典：大山町議会議員の定数を定める条例と附則</p>
+    </figure>
+
+    <section class="kairan">
+      <h2>12月17日（木）、本会議で採決の予定です</h2>
+      <p>議員が最後にどう判断するのか、ぜひ一緒に見届けてください。本会議は公開で、どなたでも傍聴できます。日程の変更や結果は、公式LINEでお知らせします。</p>
+      <p class="btns"><a class="pbtn" href={u('/teisu/')}>なぜ14人？（くわしい記事）</a> <a class="linebtn" href={SITE.lineUrl} data-line="全員協議会の記事">LINEで友だち追加する</a></p>
+    </section>
+
+    <details class="fold">
+      <summary>この記事について</summary>
+      <div class="body">
+        <ul>
+          <li>発言は、当日の録音と代表者のメモをもとに、意味を変えずに要約しています。録音で確かめられなかった発言（加藤議員の出馬の話）は、代表者のメモによります。</li>
+          <li>「ズバリ」「編集部の見方」は、並べた発言にもとづく編集部（{SITE.operator}）の意見です。</li>
+          <li>この記事は、発言の内容への反論です。発言に疑問を持ったところには遠慮なく切り込んでいますが、議員個人の人間性を攻撃したり、誹謗中傷したりする意図はありません。</li>
+          <li>休憩中の会話は載せていません。</li>
+          <li>正確な発言は、大山町議会の会議録で確認してください。</li>
+          <li>内容に誤りがあれば、<a href={u('/contact/')}>お問い合わせ</a>からお知らせください。確かめて訂正します。議員ご本人からの反論も、そのまま掲載します。</li>
+        </ul>
+      </div>
+    </details>
+  </article>
+</Base>
+
+<style>
+  .ck { border: 2px solid var(--sumi); padding: 14px 14px 12px; margin: 0 0 18px; background: #fff; }
+  .ck-no { margin: 0 0 8px; font: 700 15px/1.5 var(--gothic); letter-spacing: .06em; }
+  .ck-claim { background: var(--kiri); padding: 10px 12px; }
+  .ck-who { margin: 0 0 4px; font: 700 15px/1.5 var(--gothic); color: var(--usuzumi); }
+  .ck-q { margin: 0; font-family: var(--mincho); font-weight: 800; font-size: calc(var(--base) * 1.15); line-height: 1.6; }
+  .ck-head { margin: 10px 0 6px; font-weight: 700; }
+  .ck-reply { border-left: 0; background: var(--men); padding: 10px 12px; }
+  .ck-who2 { margin: 0 0 4px; font: 700 15px/1.5 var(--gothic); color: var(--usuzumi); }
+  .ck-a { margin: 0; line-height: 1.8; font-weight: 700; }
+  .ck-verdict { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 12px 0 6px; }
+  .ck-z { font: 700 15px/1.6 var(--gothic); border: 2px solid var(--sumi); padding: 0 8px; }
+  .ck-verdict b { font-family: var(--mincho); font-weight: 800; font-size: calc(var(--base) * 1.25); line-height: 1.4; }
+  .ck-why { margin: 0 0 6px; line-height: 1.8; }
+  .ck-src { display: block; margin: 0; font-size: 14px; color: var(--usuzumi); }
+  .ck-stance { background: var(--kiri); padding: 10px 12px; font-size: 16px; line-height: 1.75; }
+  .kotoba-list { padding-left: 1.2em; }
+  .kotoba-list li { margin: 0 0 12px; line-height: 1.8; }
+  .kotoba-list b { margin-right: .4em; }
+</style>
