@@ -115,6 +115,13 @@ const nums = ['①', '②', '③', '④', '⑤', '⑥', '⑦', '⑧', '⑨', '�
       <span>文・{SITE.operator}（直接請求の代表者）｜公開 12月12日（土）</span>
     </p>
 
+    <figure class="reel">
+      <video controls playsinline muted preload="none" poster={u('/video/zenkyo-reel.jpg')} width="540" height="960">
+        <source src={u('/video/zenkyo-reel.mp4')} type="video/mp4" />
+      </video>
+      <figcaption>35秒でわかる、言い分チェック（音声なし）</figcaption>
+    </figure>
+
     <section class="card" aria-label="1分でわかる">
       <div class="futasuji"></div>
       <span class="fuda">1分でわかる</span>
@@ -211,6 +218,9 @@ const nums = ['①', '②', '③', '④', '⑤', '⑥', '⑦', '⑧', '⑨', '�
 </Base>
 
 <style>
+  .reel { margin: 18px auto 22px; max-width: 320px; text-align: center; }
+  .reel video { display: block; width: 100%; height: auto; border: 2px solid var(--sumi); background: #fff; }
+  .reel figcaption { margin-top: 6px; font-size: 15px; color: var(--usuzumi); }
   .ck { border: 2px solid var(--sumi); padding: 14px 14px 12px; margin: 0 0 18px; background: #fff; }
   .ck-no { margin: 0 0 8px; font: 700 15px/1.5 var(--gothic); letter-spacing: .06em; }
   .ck-claim { background: var(--kiri); padding: 10px 12px; }

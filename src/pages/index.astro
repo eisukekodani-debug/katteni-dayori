@@ -35,6 +35,12 @@ const MEDIA = ['NHK', '読売新聞', '毎日新聞', '山陰中央新報', '日
       <p class="bocho-tag">全員協議会の記録</p>
       <h2 class="bocho-h" id="bocho-h"><span class="nw">「議員を減らすと</span><span class="nw">困る」って</span><span class="nw">本当？</span></h2>
       <p>12月10日（木）の全員協議会で、減らさない側の議員が話した言い分を、ほかの議員の発言と並べて確かめました。2時間近く話し合い、結論は出さずに終わっています。</p>
+      <figure class="reel">
+        <video controls playsinline muted preload="none" poster={u('/video/zenkyo-reel.jpg')} width="540" height="960">
+          <source src={u('/video/zenkyo-reel.mp4')} type="video/mp4" />
+        </video>
+        <figcaption>35秒でわかる、言い分チェック（音声なし）</figcaption>
+      </figure>
       <p><a class="pbtn" href={u('/zenkyo/')}>言い分チェックを読む</a></p>
       <dl class="bocho-dl">
         <dt>採決</dt><dd><b>12月17日（木）の本会議</b>（予定）<br />時刻は決まりしだい、公式LINEでお知らせします</dd>
@@ -144,6 +150,9 @@ const MEDIA = ['NHK', '読売新聞', '毎日新聞', '山陰中央新報', '日
 </Base>
 
 <style>
+  .reel { margin: 18px auto 22px; max-width: 320px; text-align: center; }
+  .reel video { display: block; width: 100%; height: auto; border: 2px solid var(--sumi); background: #fff; }
+  .reel figcaption { margin-top: 6px; font-size: 15px; color: var(--usuzumi); }
   .bocho { background: var(--men); border: 3px solid var(--sumi); padding: 16px 16px 14px; margin: 24px 0 8px; }
   .bocho-tag { display: inline-block; margin: 0 0 8px; background: var(--sumi); color: #fff; font: 700 15px/1.6 var(--gothic); padding: 0 10px; border-radius: 2px; }
   .bocho-h { font-family: var(--mincho); font-weight: 800; font-size: calc(var(--base) * 1.4); line-height: 1.45; margin: 0 0 10px; }
